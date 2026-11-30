@@ -76,6 +76,20 @@
   "total_articles": 20,
   "articles": [
     {
+      "title": "Do energy risks drive the renewable transition in the Asia-Pacific? Insights from the method of moments quantile regression",
+      "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=TKbYqt0AAAAJ&sortby=pubdate&citation_for_view=TKbYqt0AAAAJ:pqnbT2bcN3wC",
+      "citation_id": "TKbYqt0AAAAJ:pqnbT2bcN3wC",
+      "authors": "A Paul, MK Behera, D Sahoo, S Mohapatra",
+      "publication": "Journal of the Asia Pacific Economy 31 (4), 2139-2174, 2026",
+      "cited_by": {
+        "value": 3,
+        "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=15363612285326798620",
+        "serpapi_link": "https://serpapi.com/search.json?cites=15363612285326798620&engine=google_scholar&hl=en",
+        "cites_id": "15363612285326798620"
+      },
+      "year": "2026"
+    },
+    {
       "title": "Dis (em) Powering Women in a Globalised World: Mapping Evidence from a PRISMA-Based Systematic Literature Review",
       "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=TKbYqt0AAAAJ&sortby=pubdate&citation_for_view=TKbYqt0AAAAJ:a0OBvERweLwC",
       "citation_id": "TKbYqt0AAAAJ:a0OBvERweLwC",
@@ -249,20 +263,6 @@
         "cites_id": "5657125108005647188"
       },
       "year": "2026"
-    },
-    {
-      "title": "Do energy risks drive the renewable transition in the Asia-Pacific? Insights from the method of moments quantile regression",
-      "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=TKbYqt0AAAAJ&sortby=pubdate&citation_for_view=TKbYqt0AAAAJ:pqnbT2bcN3wC",
-      "citation_id": "TKbYqt0AAAAJ:pqnbT2bcN3wC",
-      "authors": "A Paul, MK Behera, D Sahoo, S Mohapatra",
-      "publication": "Journal of the Asia Pacific Economy, 1-36, 2025",
-      "cited_by": {
-        "value": 3,
-        "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=15363612285326798620",
-        "serpapi_link": "https://serpapi.com/search.json?cites=15363612285326798620&engine=google_scholar&hl=en",
-        "cites_id": "15363612285326798620"
-      },
-      "year": "2025"
     },
     {
       "title": "Barriers to circular economy adoption in MSMEs: a WINGS analysis of challenges in developing economies",
