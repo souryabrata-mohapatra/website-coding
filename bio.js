@@ -15,8 +15,8 @@ export const profile = {
     "Teaching is one of the most fulfilling aspects of my work. I especially enjoy teaching microeconomics, environmental economics, and econometrics.",
     "I am always open to new ideas. Please feel free to drop me an email."
   ],
-  interests: ["Applied Economics", "Agricultural Transformation", "Climate Change", "Green Transition", "Just Migration"],
-  news: ["News 1 research examines climate risks, agricultural transformation, circular systems, energy transitions,", "News 2 environmental economics, and econometrics", "News 3", "News 4"],
+  interests: ["Applied Economics", "Agricultural Transformation", "Just Migration", "Green Transition", "Climate Change"],
+  news: ["News 1 research examines climate risks, agricultural transformation and circular systems.", "News 2 environmental economics, and econometrics", "News 3", "News 4"],
   links: [
     { label: "Email", icon: "mail.webp", href: "mailto:smohapatra@iitj.ac.in" },
     { label: "CV", icon: "cv.webp", href: "https://drive.google.com/file/d/1U140KvmDrV1PHdIoye6PJWZWILVVoAxL/view?usp=sharing" },
@@ -36,11 +36,22 @@ export function renderProfileLinks() {
 
 export function renderBio() {
   return `<section id="bio" class="page-section bio-section" aria-labelledby="bio-title">
-    <h2 id="bio-title" class="page-title" tabindex="-1">${escapeHtml(profile.heading)}</h2>
     <div class="bio-details">
-      <div class="bio-copy">${profile.paragraphs.map((text) => `<p>${escapeHtml(text)}</p>`).join("")}</div>
-      <aside class="interest-list" aria-labelledby="interests-title">
-        <h3 id="interests-title" class="interest-title">Research interests</h3>
+      <div class="bio-introduction">
+        <h2 id="bio-title" class="page-title" tabindex="-1">${escapeHtml(profile.heading)}</h2>
+        <div class="bio-copy">${profile.paragraphs.map((text) => `<p>${escapeHtml(text)}</p>`).join("")}</div>
+      </div>
+      <aside class="interest-list" aria-label="News and research interests">
+        <section class="news-section" aria-labelledby="news-title">
+          <div class="info-ticker" data-ticker="news" role="region" aria-labelledby="news-title">
+            <h2 id="news-title" class="info-ticker-title">News</h2>
+            <div class="info-ticker-window">
+              <div class="info-ticker-track" aria-live="polite">
+                ${profile.news.map((item, index) => `<p class="info-ticker-item${index === 0 ? " is-current" : ""}" title="${escapeHtml(item)}"${index === 0 ? "" : ' aria-hidden="true"'}><span>${escapeHtml(item)}</span></p>`).join("")}
+              </div>
+            </div>
+          </div>
+        </section>
         <div class="interest-orbit" role="img" aria-label="Applied Economics connected to agricultural transformation, climate change, green transition, and just migration">
           <strong class="interest-core">Applied Economics</strong>
           <div class="keyword-stack">
@@ -49,16 +60,6 @@ export function renderBio() {
         </div>
       </aside>
     </div>
-    <section class="news-section" aria-labelledby="news-title">
-      <div class="info-ticker" data-ticker="news" role="region" aria-labelledby="news-title">
-        <h2 id="news-title" class="info-ticker-title">News</h2>
-        <div class="info-ticker-window">
-          <div class="info-ticker-track" aria-live="polite">
-            ${profile.news.map((item, index) => `<p class="info-ticker-item${index === 0 ? " is-current" : ""}"${index < 2 ? "" : ' aria-hidden="true"'}>${escapeHtml(item)}</p>`).join("")}
-          </div>
-        </div>
-      </div>
-    </section>
     <div class="research-feed" aria-labelledby="research-feed-title">
       <h2 id="research-feed-title" class="section-title">Scholarly Feed</h2>
       <div id="research-feed"><p class="empty-state" role="status">Loading research feed…</p></div>
@@ -67,7 +68,7 @@ export function renderBio() {
 }
 
 export function mountBio(data, error) {
-  initializeTwoRowTicker('[data-ticker="news"]');
+  initializeNewsTicker('[data-ticker="news"]');
   if (error) {
     document.getElementById("research-feed").innerHTML = '<p class="empty-state" role="status">The research feed is temporarily unavailable. Please try again later.</p>';
     return;
@@ -76,7 +77,7 @@ export function mountBio(data, error) {
   initializeKeywordRotation();
 }
 
-function initializeTwoRowTicker(selector) {
+function initializeNewsTicker(selector) {
   const ticker = document.querySelector(selector);
   const track = ticker?.querySelector(".info-ticker-track");
   const items = track ? [...track.querySelectorAll(".info-ticker-item")] : [];
@@ -84,11 +85,27 @@ function initializeTwoRowTicker(selector) {
 
   const itemHeight = items[0].offsetHeight;
   if (!itemHeight) return;
+  let advanceTimer = null;
+  let isPaused = false;
+
   const updateVisibleItems = () => {
     [...track.children].forEach((item, index) => {
       item.classList.toggle("is-current", index === 0);
-      item.setAttribute("aria-hidden", index > 1 ? "true" : "false");
+      item.setAttribute("aria-hidden", index > 0 ? "true" : "false");
     });
+  };
+
+  const scheduleAdvance = () => {
+    window.clearTimeout(advanceTimer);
+    if (!isPaused) {
+      advanceTimer = window.setTimeout(advance, 3000);
+    }
+  };
+
+  const advance = () => {
+    if (!isPaused) {
+      track.style.transform = `translateY(-${itemHeight}px)`;
+    }
   };
 
   track.addEventListener("transitionend", (event) => {
@@ -100,16 +117,19 @@ function initializeTwoRowTicker(selector) {
     updateVisibleItems();
     void track.offsetHeight;
     track.classList.remove("is-resetting");
+    scheduleAdvance();
   });
 
-  const advance = () => {
-    track.style.transform = `translateY(-${itemHeight}px)`;
-  };
+  ticker.addEventListener("mouseenter", () => {
+    isPaused = true;
+    window.clearTimeout(advanceTimer);
+  });
+  ticker.addEventListener("mouseleave", () => {
+    isPaused = false;
+    scheduleAdvance();
+  });
 
-  window.setTimeout(() => {
-    advance();
-    window.setInterval(advance, 3000);
-  }, 3000);
+  scheduleAdvance();
 }
 
 function initializeKeywordRotation() {
