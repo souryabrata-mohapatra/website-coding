@@ -16,6 +16,7 @@ export const profile = {
     "I am always open to new ideas. Please feel free to drop me an email."
   ],
   interests: ["Applied Economics", "Agricultural Transformation", "Climate Change", "Green Transition", "Just Migration"],
+  news: ["News 1 research examines climate risks, agricultural transformation, circular systems, energy transitions,", "News 2 environmental economics, and econometrics", "News 3", "News 4"],
   links: [
     { label: "Email", icon: "mail.webp", href: "mailto:smohapatra@iitj.ac.in" },
     { label: "CV", icon: "cv.webp", href: "https://drive.google.com/file/d/1U140KvmDrV1PHdIoye6PJWZWILVVoAxL/view?usp=sharing" },
@@ -48,6 +49,16 @@ export function renderBio() {
         </div>
       </aside>
     </div>
+    <section class="news-section" aria-labelledby="news-title">
+      <div class="info-ticker" data-ticker="news" role="region" aria-labelledby="news-title">
+        <h2 id="news-title" class="info-ticker-title">News</h2>
+        <div class="info-ticker-window">
+          <div class="info-ticker-track" aria-live="polite">
+            ${profile.news.map((item, index) => `<p class="info-ticker-item${index === 0 ? " is-current" : ""}"${index < 2 ? "" : ' aria-hidden="true"'}>${escapeHtml(item)}</p>`).join("")}
+          </div>
+        </div>
+      </div>
+    </section>
     <div class="research-feed" aria-labelledby="research-feed-title">
       <h2 id="research-feed-title" class="section-title">Scholarly Feed</h2>
       <div id="research-feed"><p class="empty-state" role="status">Loading research feed…</p></div>
@@ -56,12 +67,49 @@ export function renderBio() {
 }
 
 export function mountBio(data, error) {
+  initializeTwoRowTicker('[data-ticker="news"]');
   if (error) {
     document.getElementById("research-feed").innerHTML = '<p class="empty-state" role="status">The research feed is temporarily unavailable. Please try again later.</p>';
     return;
   }
   initializeResearchFeed(data);
   initializeKeywordRotation();
+}
+
+function initializeTwoRowTicker(selector) {
+  const ticker = document.querySelector(selector);
+  const track = ticker?.querySelector(".info-ticker-track");
+  const items = track ? [...track.querySelectorAll(".info-ticker-item")] : [];
+  if (items.length < 2) return;
+
+  const itemHeight = items[0].offsetHeight;
+  if (!itemHeight) return;
+  const updateVisibleItems = () => {
+    [...track.children].forEach((item, index) => {
+      item.classList.toggle("is-current", index === 0);
+      item.setAttribute("aria-hidden", index > 1 ? "true" : "false");
+    });
+  };
+
+  track.addEventListener("transitionend", (event) => {
+    if (event.target !== track || event.propertyName !== "transform") return;
+
+    track.classList.add("is-resetting");
+    track.append(track.firstElementChild);
+    track.style.transform = "translateY(0)";
+    updateVisibleItems();
+    void track.offsetHeight;
+    track.classList.remove("is-resetting");
+  });
+
+  const advance = () => {
+    track.style.transform = `translateY(-${itemHeight}px)`;
+  };
+
+  window.setTimeout(() => {
+    advance();
+    window.setInterval(advance, 3000);
+  }, 3000);
 }
 
 function initializeKeywordRotation() {
