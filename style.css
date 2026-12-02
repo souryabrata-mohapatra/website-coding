@@ -126,10 +126,9 @@ h1:focus, h2:focus, main:focus { outline: none; }
 .entry-meta { color: var(--color-meta); }
 .empty-state { color: var(--color-muted); }
 .entry-meta { margin-bottom: 4px; line-height: 1.6; }
-.publication-name { font-family: var(--font-display); }
+.publication-name, .project-type { font-family: var(--font-display); }
 .project-meta { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 12px 0 0; color: var(--color-meta); font-size: var(--font-small); line-height: 1.6; }
-.project-type { color: var(--color-meta); font-style: italic; font-weight: 400; }
-.project-duration { color: var(--color-meta); font-weight: 400; }
+.project-type { color: var(--color-meta); font-style: normal; font-weight: 700; }
 .project-meta > div { display: flex; align-items: baseline; gap: 7px; }
 .project-meta dt { color: var(--color-meta); font-size: var(--font-label); font-weight: 600; }
 .project-meta dd { margin: 0; color: var(--color-text); font-size: var(--font-small); }
