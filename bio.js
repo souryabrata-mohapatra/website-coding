@@ -16,7 +16,7 @@ export const profile = {
     "I am always open to new ideas. Please feel free to drop me an email."
   ],
   interests: ["Applied Economics", "Agricultural Transformation", "Just Migration", "Green Transition", "Climate Change"],
-  news: ["News 1 ", "News 2", "News 3", "News 4"],
+  news: ["News 1 research examines climate risks, agricultural transformation and circular systems.", "News 2 environmental economics, and econometrics", "News 3", "News 4"],
   links: [
     { label: "Email", icon: "mail.webp", href: "mailto:smohapatra@iitj.ac.in" },
     { label: "CV", icon: "cv.webp", href: "https://drive.google.com/file/d/1U140KvmDrV1PHdIoye6PJWZWILVVoAxL/view?usp=sharing" },
@@ -71,11 +71,10 @@ export function mountBio(data, error) {
   initializeNewsTicker('[data-ticker="news"]');
   if (error) {
     document.getElementById("research-feed").innerHTML = '<p class="empty-state" role="status">The research feed is temporarily unavailable. Please try again later.</p>';
-  } else {
-    initializeResearchFeed(data);
+    return;
   }
-  initializeTwoRowTicker('[data-ticker="news"]');
-  initializeTwoRowTicker('[data-ticker="interests"]');
+  initializeResearchFeed(data);
+  initializeKeywordRotation();
 }
 
 function initializeNewsTicker(selector) {
