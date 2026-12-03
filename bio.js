@@ -44,7 +44,7 @@ export function renderBio() {
             <h2 id="news-title" class="info-ticker-title">News</h2>
             <div class="info-ticker-window">
               <div class="info-ticker-track" aria-live="polite">
-                ${profile.news.map((item, index) => `<p class="info-ticker-item${index === 0 ? " is-current" : ""}" title="${escapeHtml(item)}"${index === 0 ? "" : ' aria-hidden="true"'}><span>${escapeHtml(item)}</span></p>`).join("")}
+                ${profile.news.map((item, index) => `<p class="info-ticker-item${index === 0 ? " is-current" : ""}"${index === 0 ? "" : ' aria-hidden="true"'}><span>${escapeHtml(item)}</span></p>`).join("")}
               </div>
             </div>
           </div>
