@@ -12,8 +12,7 @@ export const profile = {
   paragraphs: [
     "I am an Assistant Professor in the Department of Economics at IIT Jodhpur. I completed my PhD in Economics from the University of Auckland Business School.",
     "My research examines climate risks, agricultural transformation, circular systems, energy transitions, and distress migration, particularly in contexts shaped by structural development challenges.",
-    "Teaching is one of the most fulfilling aspects of my work. I especially enjoy teaching microeconomics, environmental economics, and econometrics.",
-    "I am always open to new ideas. Please feel free to drop me an email."
+    "Teaching is one of the most fulfilling aspects of my work. I especially enjoy teaching microeconomics, environmental economics, and econometrics."
   ],
   interests: ["Applied Economics", "Agricultural Transformation", "Just Migration", "Green Transition", "Climate Change"],
   news: ["News 1 research examines climate risks, agricultural transformation and circular systems.", "News 2 environmental economics, and econometrics", "News 3", "News 4"],
@@ -40,8 +39,6 @@ export function renderBio() {
       <div class="bio-introduction">
         <h2 id="bio-title" class="page-title" tabindex="-1">${escapeHtml(profile.heading)}</h2>
         <div class="bio-copy">${profile.paragraphs.map((text) => `<p>${escapeHtml(text)}</p>`).join("")}</div>
-      </div>
-      <aside class="interest-list" aria-label="News and research interests">
         <section class="news-section" aria-labelledby="news-title">
           <div class="info-ticker" data-ticker="news" role="region" aria-labelledby="news-title">
             <h2 id="news-title" class="info-ticker-title">News</h2>
@@ -52,6 +49,9 @@ export function renderBio() {
             </div>
           </div>
         </section>
+      </div>
+      <aside class="interest-list" aria-labelledby="research-interests-title">
+        <h2 id="research-interests-title" class="section-title interest-title">Research Interests</h2>
         <div class="interest-orbit" role="img" aria-label="Applied Economics connected to agricultural transformation, climate change, green transition, and just migration">
           <strong class="interest-core">Applied Economics</strong>
           <div class="keyword-stack">
