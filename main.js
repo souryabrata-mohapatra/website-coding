@@ -53,33 +53,34 @@ document.getElementById("app").innerHTML = `
     </main>
   </div>`;
 
-const entranceSidebar = document.querySelector(".sidebar");
-const entranceMain = document.querySelector(".main-content");
+// Animation commented out for now, as it was causing a jump on page load. Can be re-enabled later if desired.
+// const entranceSidebar = document.querySelector(".sidebar");
+// const entranceMain = document.querySelector(".main-content");
 
-entranceSidebar?.animate(
-  [
-    { opacity: 0, transform: "translate3d(-100%, 0, 0)" },
-    { opacity: 1, transform: "translate3d(0, 0, 0)" },
-  ],
-  {
-    duration: 1400,
-    easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-    fill: "both",
-  },
-);
+// entranceSidebar?.animate(
+//   [
+//     { opacity: 0, transform: "translate3d(-100%, 0, 0)" },
+//     { opacity: 1, transform: "translate3d(0, 0, 0)" },
+//   ],
+//   {
+//     duration: 1400,
+//     easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+//     fill: "both",
+//   },
+// );
 
-entranceMain?.animate(
-  [
-    { opacity: 0, transform: "translate3d(100%, 0, 0)" },
-    { opacity: 1, transform: "translate3d(0, 0, 0)" },
-  ],
-  {
-    duration: 2000,
-    delay: 0,
-    easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-    fill: "both",
-  },
-);
+// entranceMain?.animate(
+//   [
+//     { opacity: 0, transform: "translate3d(100%, 0, 0)" },
+//     { opacity: 1, transform: "translate3d(0, 0, 0)" },
+//   ],
+//   {
+//     duration: 2000,
+//     delay: 0,
+//     easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+//     fill: "both",
+//   },
+// );
 
 const navigation = [...document.querySelectorAll(".section-nav a")];
 const sectionElements = sections.map(({ id }) => document.getElementById(id));
