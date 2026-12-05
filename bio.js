@@ -10,9 +10,8 @@ export const profile = {
   image: "sourya.webp",
   heading: "Hello and welcome!",
   paragraphs: [
-    "I am an Assistant Professor in the Department of Economics at IIT Jodhpur. I completed my PhD in Economics from the University of Auckland Business School.",
-    "My research examines climate risks, agricultural transformation, circular systems, energy transitions, and distress migration, particularly in contexts shaped by structural development challenges.",
-    "Teaching is one of the most fulfilling aspects of my work. I especially enjoy teaching microeconomics, environmental economics, and econometrics."
+    "I am an empirical economist at IIT Jodhpur, working on environmental and development questions. My research asks how emerging economies can adapt to climate change, whether through smart farming or a shift to clean energy and circular systems.",
+    "I also study how the costs of structural change are distributed, with a focus on distress migration, gender gaps and household welfare. I hold a PhD in Economics from the University of Auckland Business School."
   ],
   interests: ["Applied Economics", "Agricultural Transformation", "Just Migration", "Green Transition", "Climate Change"],
   news: ["News 1 research examines climate risks, agricultural transformation and circular systems.", "News 2 environmental economics, and econometrics", "News 3", "News 4"],
