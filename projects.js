@@ -4,7 +4,7 @@ import { escapeHtml, renderImage } from "./ui.js";
 export const projects = [
   {
     title: "Dynamics of institutional arrangement and climate-induced migration around the blue economy of Lake Chilika",
-    type: "ICSSR Major :PI",
+    type: "ICSSR Major: PI",
     duration: "2026–2028",
     figure: {
       file: "images/projects/project_1.webp",
