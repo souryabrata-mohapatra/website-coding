@@ -15,7 +15,7 @@ export const profile = {
     "I also study how the costs of structural change are distributed, with a focus on distress migration, gender gaps and household welfare. " +
     "I hold a PhD in Economics from the University of Auckland Business School."
   ],
-  interests: ["Applied Economics", "Agricultural Transformation", "Just Migration", "Green Transition", "Climate Change"],
+  interests: ["Applied Economics", "Climate Vulnerability", "Food Security", "Energy Equity", "Labour Mobility", "Gender Equality"],
   news: ["News 1 research examines climate risks, agricultural transformation and circular systems.", "News 2 environmental economics, and econometrics", "News 3", "News 4"],
   links: [
     { label: "Email", icon: "mail.webp", href: "mailto:smohapatra@iitj.ac.in" },
