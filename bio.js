@@ -16,7 +16,10 @@ export const profile = {
     "I hold a PhD in Economics from the University of Auckland Business School."
   ],
   interests: ["Applied Economics", "Climate Adaptation", "Farm Innovation", "Green Transition", "Just Migration", "Gender Inclusion"],
-  news: ["News 1 research examines climate risks, agricultural transformation and circular systems.", "News 2 environmental economics, and econometrics", "News 3", "News 4"],
+  news: ["Dec 2026. Delivered a guest lecture at the Central University of Rajasthan", 
+    "Nov 2026. Chaired sessions and presented a paper at ICMGS, BITS Pilani Dubai", 
+    "News 3", 
+    "News 4"],
   links: [
     { label: "Email", icon: "mail.webp", href: "mailto:smohapatra@iitj.ac.in" },
     { label: "CV", icon: "cv.webp", href: "https://drive.google.com/file/d/1U140KvmDrV1PHdIoye6PJWZWILVVoAxL/view?usp=sharing" },
