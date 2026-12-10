@@ -16,8 +16,8 @@ export const profile = {
     "I hold a PhD in Economics from the University of Auckland Business School."
   ],
   interests: ["Applied Economics", "Climate Adaptation", "Farm Innovation", "Green Transition", "Just Migration", "Gender Inclusion"],
-  news: ["Dec 2026. Delivered a guest lecture at the Central University of Rajasthan", 
-    "Nov 2026. Chaired sessions and presented a paper at ICMGS, BITS Pilani Dubai", 
+  news: ["News 1", 
+    "News 2", 
     "News 3", 
     "News 4"],
   links: [
