@@ -30,7 +30,7 @@ econometrics.
 ## Website
 
 The public website is available at
-<https://souryabrata-mohapatra.github.io/website-coding/>.
+<https://souryabrata-mohapatra.github.io/>.
 
 The Google Sites page is available at
 <https://sites.google.com/view/souryabrata/home>.
@@ -38,6 +38,6 @@ The Google Sites page is available at
 ## Search indexing
 
 The website is configured for search indexing through
-[robots.txt](./robots.txt) and [sitemap.xml](./sitemap.xml). To request
-indexing, submit both public URLs in [Google Search
-Console](https://search.google.com/search-console).
+[robots.txt](./robots.txt) and [sitemap.xml](./sitemap.xml). Submit the sitemap
+URL in [Google Search Console](https://search.google.com/search-console) after
+the website URL has changed.

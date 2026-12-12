@@ -37,6 +37,12 @@ export function renderProfileLinks() {
 }
 
 export function renderBio() {
+  const [coreInterest, ...outerInterests] = profile.interests;
+  const researchInterests = [
+    coreInterest ? `${coreInterest} at the centre` : "",
+    ...outerInterests
+  ].filter(Boolean);
+
   return `<section id="bio" class="page-section bio-section" aria-labelledby="bio-title">
     <div class="bio-details">
       <div class="bio-introduction">
@@ -55,10 +61,16 @@ export function renderBio() {
       </div>
       <aside class="interest-list" aria-labelledby="research-interests-title">
         <h2 id="research-interests-title" class="section-title interest-title">Research Interests</h2>
-        <div class="interest-orbit" role="img" aria-label="Applied Economics connected to agricultural transformation, climate change, green transition, and just migration">
-          <strong class="interest-core">Applied Economics</strong>
+        <div class="interest-orbit" role="group" aria-label="Research interests: ${escapeHtml(researchInterests.join(", "))}">
+          <strong class="interest-core">${escapeHtml(coreInterest || "Research Interests")}</strong>
           <div class="keyword-stack">
-            ${profile.interests.filter((interest) => interest !== "Applied Economics").map((interest, index) => `<span class="keyword${index === 0 ? " is-emphasized" : ""}" data-keyword-index="${index}" tabindex="0">${escapeHtml(interest)}</span>`).join("")}
+            ${outerInterests.map((interest, index) => {
+              const angle = -90 + index * (360 / outerInterests.length);
+              const radians = (angle * Math.PI) / 180;
+              const x = 50 + Math.cos(radians) * 33;
+              const y = 50 + Math.sin(radians) * 33;
+              return `<span class="keyword${index === 0 ? " is-emphasized" : ""}" data-keyword-index="${index}" style="--x:${x}%;--y:${y}%" tabindex="0">${escapeHtml(interest)}</span>`;
+            }).join("")}
           </div>
         </div>
       </aside>
@@ -137,11 +149,43 @@ function initializeNewsTicker(selector) {
 
 function initializeKeywordRotation() {
   const keywords = [...document.querySelectorAll(".keyword-stack .keyword")];
-  if (keywords.length < 2) return;
-  let activeIndex = 0;
-  window.setInterval(() => {
+  if (!keywords.length) return;
+  const orbit = keywords[0].closest(".interest-orbit");
+  let activeIndex = keywords.findIndex((keyword) => keyword.classList.contains("is-emphasized"));
+  if (activeIndex < 0) activeIndex = 0;
+
+  const renderSectors = (hoverIndex = -1) => {
+    const sectorAngle = 360 / keywords.length;
+    const stops = keywords.map((_, index) => {
+      const color = index === hoverIndex
+        ? "var(--interest-wedge-hover)"
+        : index === activeIndex
+          ? "var(--interest-wedge-active)"
+          : index % 2 === 0
+            ? "var(--interest-wedge-a)"
+            : "var(--interest-wedge-b)";
+      return `${color} ${index * sectorAngle}deg ${(index + 1) * sectorAngle}deg`;
+    });
+    orbit.style.setProperty("--interest-background", `conic-gradient(from ${-sectorAngle / 2}deg, ${stops.join(", ")})`);
+  };
+
+  const updateEmphasis = (index) => {
     keywords[activeIndex].classList.remove("is-emphasized");
-    activeIndex = (activeIndex + 1) % keywords.length;
+    activeIndex = index;
     keywords[activeIndex].classList.add("is-emphasized");
+    renderSectors();
+  };
+
+  keywords.forEach((keyword, index) => {
+    keyword.addEventListener("mouseenter", () => renderSectors(index));
+    keyword.addEventListener("mouseleave", () => renderSectors());
+    keyword.addEventListener("focus", () => renderSectors(index));
+    keyword.addEventListener("blur", () => renderSectors());
+  });
+  renderSectors();
+
+  if (keywords.length < 2) return;
+  window.setInterval(() => {
+    updateEmphasis((activeIndex + 1) % keywords.length);
   }, 2400);
 }
