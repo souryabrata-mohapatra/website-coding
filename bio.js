@@ -15,7 +15,15 @@ export const profile = {
     "I also study how the costs of structural change are distributed, with a focus on distress migration, gender gaps and household welfare. " +
     "I hold a PhD in Economics from the University of Auckland Business School."
   ],
-  interests: ["Applied Economics", "Climate Adaptation", "Farm Innovation", "Green Transition", "Just Migration", "Gender Inclusion"],
+  interests: [
+    "Applied Economics",
+    "Climate Adaptation",
+    "Farm Innovation",
+    "Green Transition",
+    "Just Migration",
+    "Gender Inclusion",
+    "Wellbeing Evaluation"
+    ],
   news: ["News 1", 
     "News 2", 
     "News 3", 
