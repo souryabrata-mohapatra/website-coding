@@ -162,16 +162,14 @@ function initializeKeywordRotation() {
   let activeIndex = keywords.findIndex((keyword) => keyword.classList.contains("is-emphasized"));
   if (activeIndex < 0) activeIndex = 0;
 
-  const renderSectors = (hoverIndex = -1) => {
+  const renderSectors = () => {
     const sectorAngle = 360 / keywords.length;
     const stops = keywords.map((_, index) => {
-      const color = index === hoverIndex
-        ? "var(--interest-wedge-hover)"
-        : index === activeIndex
-          ? "var(--interest-wedge-active)"
-          : index % 2 === 0
-            ? "var(--interest-wedge-a)"
-            : "var(--interest-wedge-b)";
+      const color = index === activeIndex
+        ? "var(--interest-wedge-active)"
+        : index % 2 === 0
+          ? "var(--interest-wedge-a)"
+          : "var(--interest-wedge-b)";
       return `${color} ${index * sectorAngle}deg ${(index + 1) * sectorAngle}deg`;
     });
     orbit.style.setProperty("--interest-background", `conic-gradient(from ${-sectorAngle / 2}deg, ${stops.join(", ")})`);
@@ -184,12 +182,6 @@ function initializeKeywordRotation() {
     renderSectors();
   };
 
-  keywords.forEach((keyword, index) => {
-    keyword.addEventListener("mouseenter", () => renderSectors(index));
-    keyword.addEventListener("mouseleave", () => renderSectors());
-    keyword.addEventListener("focus", () => renderSectors(index));
-    keyword.addEventListener("blur", () => renderSectors());
-  });
   renderSectors();
 
   if (keywords.length < 2) return;
